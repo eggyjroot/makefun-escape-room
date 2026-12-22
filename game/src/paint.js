@@ -171,7 +171,7 @@ export function drawRoom(gl,S,t,ov){
   for(let i=0;i<4;i++)B(sx*.985,3.9,-3.4+i*1.45,.06,4.4,.05,'#22304a',{spec:.2})}
  B(0,6.35,-1.4,13.6,.3,6,'#1a140d',{spec:.1});
  for(let i=0;i<6;i++){B(-5+i*2,6.05,-1.2,.34,.34,5.8,'#4a3620',{spec:.3});
-  studRow(-5.28+i*2,5.85,.6,3,.28,'#5d452a',.15)}
+}
  B(0,-.12,-1.2,13.6,.24,6.4,'#6b4a2c',{spec:.5,mat:4,rough:.45});
  for(let r=0;r<7;r++)for(let ci=0;ci<22;ci++)
   CY(-6.3+ci*.6,.04,-3.9+r*.82,.24,.07,(r+ci)%2?'#5d452a':'#543e28',{spec:.55,mat:1,rough:.55});
@@ -353,12 +353,12 @@ export function drawRoom(gl,S,t,ov){
    B(px,py+ph2/2,-4.02,pw,.07,.07,'#c9a24b',{spec:.7});B(px,py-ph2/2,-4.02,pw,.07,.07,'#c9a24b',{spec:.7});
    B(px-pw/2,py,-4.02,.07,ph2,.07,'#c9a24b',{spec:.7});B(px+pw/2,py,-4.02,.07,ph2,.07,'#c9a24b',{spec:.7})}}
  // chandelier: brass ring, 8 candles, hanging chains, warm glow
- for(let i=0;i<20;i++){const a=i/20*6.283;SP(Math.cos(a)*.88,5.55,-.6+Math.sin(a)*.88,.11,'#c9a24b',{spec:1,mat:2,rough:.2})}
+ for(let i=0;i<20;i++){const a=i/20*6.283;SP(Math.cos(a)*.88,5.23,-.6+Math.sin(a)*.88,.11,'#c9a24b',{spec:1,mat:2,rough:.2})}
  for(let i=0;i<8;i++){const a=i/8*6.283+Math.sin(t*.001)*.03,cx=Math.cos(a)*.88,cz=-.6+Math.sin(a)*.88;
-  CY(cx,5.78,cz,.09,.3,'#f7ead0',{spec:.4});
-  SP(cx,6.0,cz,.075,'#ffb84e',{emis:'#ffb84e',e:1.6*FLICK});
-  BR(cx*.45,6.05,-.6+(cz+.6)*.45,.035,.85,.035,(cz+.6)*.5,0,-cx*.5,'#39404c',{spec:.8})}
- SP(0,5.5,-.6,.34,'#ffcf8a',{alpha:.16,emis:'#ffcf8a',e:.6,spec:0});
+  CY(cx,5.46,cz,.09,.3,'#f7ead0',{spec:.4});
+  SP(cx,5.68,cz,.075,'#ffb84e',{emis:'#ffb84e',e:1.6*FLICK});
+  BR(cx*.45,5.85,-.6+(cz+.6)*.45,.035,.85,.035,(cz+.6)*.5,0,-cx*.5,'#39404c',{spec:.8})}
+ SP(0,5.18,-.6,.34,'#ffcf8a',{alpha:.16,emis:'#ffcf8a',e:.6,spec:0});
  // armchair right foreground + cushion + book
  B(5.55,.62,-.1,1.15,.95,1.0,'#4a1e28',{spec:.45,mat:5,rough:.85});
  B(5.55,1.45,.32,1.15,1.25,.36,'#5e2230',{spec:.45,mat:5,rough:.85});
@@ -399,7 +399,7 @@ export function drawRoom(gl,S,t,ov){
    c.strokeStyle='#000';c.lineWidth=2;c.stroke();c.restore()};
   pin(205,318,272,388,S.safeOpen?'#7dff9a':'#ffd873');
   pin(640,522,655,390,S.drawerOpen?'#7dff9a':'#ffd873');
-  pin(1052,522,990,268,S.doorOpen?'#7dff9a':'#ffd873');
+  pin(1052,522,928,255,S.doorOpen?'#7dff9a':'#ffd873');
   label(205,300,S.safeOpen?'LOCK 2 ✓ OPEN':'LOCK 2 · DIAL SAFE',S.safeOpen?'#7dff9a':'#ffd873');
   label(640,540,S.drawerOpen?'LOCK 1 ✓ OPEN':'LOCK 1 · DRAWER KEYPAD',S.drawerOpen?'#7dff9a':'#ffd873');
   label(1052,540,S.doorOpen?'LOCK 3 ✓ ESCAPED':'LOCK 3 · EXIT DOOR KEYPAD',S.doorOpen?'#7dff9a':'#ffd873');
@@ -416,18 +416,18 @@ function drawMinifig(S,t){
  // Clean mid-stride: feet planted, arms counter-swing in front of torso, head alive.
  const ph=S.poseT!=null?S.poseT:t*.011;
  const walk=S.walking||S.poseT!=null;
- const sw=walk?Math.sin(ph)*.34:Math.sin(t*.002)*.03;
+ const sw=walk?Math.sin(ph)*.28:Math.sin(t*.002)*.03;
  const bob=walk?Math.abs(Math.cos(ph))*.055:.015;
  const lean=walk?.11:.015;
  const x=-3.9+(S.figX-120)/1040*7.9, z=.72;
  const skin='#ffd23e',skinD='#f2b83a',jacket='#8e2f36',jacketD='#73242b',pants='#2b4470';
- CY(x,.03,z+.08,1.15,.04,'#05070c',{alpha:.55,spec:0});
+ CY(x,.03,z+.08,1.3,.04,'#05070c',{alpha:.55,spec:0});
  // legs: hip-hinged trouser blocks with crease stripe + glossy shoe with toe cap
  for(const sd of[-1,1]){const a=sw*sd;
   const hx=x+sd*.17,hy=1.02+bob;
   const fx=hx+Math.sin(a)*.8,fy=Math.max(.16,hy-Math.cos(a)*.8);
-  BR((hx+fx)/2,(hy+fy)/2,z,.32,.86,.4,0,0,-a,pants,{spec:.55,mat:5,rough:.7});
-  BR(fx+.05,.09,z+.05,.48,.17,.46,0,0,0,'#1c1410',{spec:.95,rough:.25});
+  SP(hx,hy,z,.34,pants,{spec:.6,mat:5,rough:.65});BR((hx+fx)/2,(hy+fy)/2,z,.36,.88,.44,0,0,-a,pants,{spec:.6,mat:5,rough:.65});BR((hx+fx)/2,(hy+fy)/2,z+.23,.05,.8,.03,0,0,-a,'#1e3358',{spec:.5});
+  BR(fx+.06,.09,z+.05,.54,.18,.5,0,0,0,'#1c1410',{spec:.95,rough:.25});
   EL(fx+.27,.1,z+.05,.2,.16,.42,'#2a1e14',{spec:.95,rough:.22});
   B(fx+.05,.185,z+.05,.44,.035,.42,'#3a2a1a',{spec:.7})}
  B(x,1.12+bob,z,.76,.24,.46,pants,{spec:.55,mat:5,rough:.7}); // hips
@@ -441,16 +441,16 @@ function drawMinifig(S,t){
  BR(x+.2,ty+.28,z+.27,.16,.46,.05,0,0,lean-.42,jacketD,{spec:.7});
  BR(x,ty+.18,z+.29,.13,.34,.05,0,0,lean,'#275e68',{spec:.85}); // scarf/tie
  SP(x,ty+.38,z+.3,.09,'#c9a24b',{spec:1,mat:2,rough:.2});
- for(let bi=0;bi<3;bi++)SP(x-.27,ty+.12-bi*.27,z+.27,.055,'#ffd873',{spec:1,mat:2,rough:.2});
+ BR(x,ty-.05,z+.27,.045,.62,.04,0,0,lean,'#5e1c22',{spec:.6});BR(x+.27,ty+.02,z+.26,.2,.16,.05,0,0,lean,'#73242b',{spec:.7});BR(x+.27,ty+.11,z+.29,.2,.045,.04,0,0,lean,'#c9a24b',{spec:.9});for(let bi=0;bi<3;bi++)SP(x-.27,ty+.12-bi*.27,z+.27,.055,'#ffd873',{spec:1,mat:2,rough:.2});
  B(x,1.27+bob,z+.2,.76,.14,.1,'#2a1c10',{spec:.6,mat:1,rough:.5});
  B(x,1.27+bob,z+.26,.2,.15,.05,'#ffd873',{spec:1,mat:2,rough:.2});
  // arms: shoulder ball, tapered sleeve, elbow bend, cuff, C-hand with finger bumps
  for(const sd of[-1,1]){const a=sd>0&&S.inv.includes('Brass Lens')?2.05+Math.sin(ph)*.06:-sw*sd*1.15+sd*.3;
-  SP(x+sd*.53,ty+.42,z+.12,.24,jacket,{spec:.8,mat:5,rough:.5});
-  const[hx,hy]=limb(x+sd*.54,ty+.42,z+.16,a,.42,sd>0&&S.inv.includes('Brass Lens')?-.85:-.5,.38,.22,sd<0?jacketD:jacket);
+  SP(x+sd*.54,ty+.42,z+.12,.3,jacket,{spec:.8,mat:5,rough:.5});
+  const[hx,hy]=limb(x+sd*.54,ty+.42,z+.16,a,.44,sd>0&&S.inv.includes('Brass Lens')?-.8:-.55,.4,.26,sd<0?jacketD:jacket);
   CY(hx,hy+.05,z+.16,.2,.1,'#f7ead0',{spec:.5,mat:5,rough:.8},-a+.5);
-  for(let k=0;k<7;k++){const ha=.6+k*.78;
-   SP(hx+Math.cos(ha)*.1,hy-.1+Math.sin(ha)*.1,z+.16,.13,skin,{spec:.9,rough:.3,emis:'#6e4a00',e:.22})}
+  for(let k=0;k<8;k++){const ha=2.2+k*.62;
+   SP(hx+Math.cos(ha)*.11,hy-.12+Math.sin(ha)*.11,z+.16,.14,skin,{spec:.95,rough:.25,emis:'#6e4a00',e:.18})}
   if(sd>0&&S.inv.includes('Brass Lens')){
    CY(hx+.16,hy-.24,z+.24,.46,.05,'#c9a24b',{spec:1,mat:2,rough:.18},0,Math.PI/2);
    CY(hx+.16,hy-.24,z+.28,.38,.05,'#a8dcff',{alpha:.5,emis:'#a8dcff',e:.4,spec:1,rough:.08},0,Math.PI/2);
@@ -458,9 +458,9 @@ function drawMinifig(S,t){
  // neck + head: cylinder, ears, sculpted swept hair (7 masses), alive face
  CY(x,ty+.58,z,.3,.16,skinD,{spec:.8,rough:.4});
  const hy=ty+.92,turn=walk?.16:Math.sin(t*.0011)*.14,tilt=Math.sin(ph*.5)*.045;
- CY(x,hy,z,.62,.58,skin,{spec:.9,rough:.3,emis:'#6e4a00',e:.28});
- EL(x,hy-.3,z,.56,.18,.56,skin,{spec:.9,rough:.3,emis:'#6e4a00',e:.28}); // jaw round
- for(const sd of[-1,1])EL(x+sd*.32,hy-.02,z,.1,.2,.16,skinD,{spec:.85,rough:.4}); // ears
+ CY(x,hy,z,.7,.64,skin,{spec:.95,rough:.25,emis:'#6e4a00',e:.22});CY(x,hy+.36,z,.34,.1,skin,{spec:.95,rough:.25});
+ EL(x,hy-.32,z,.62,.2,.62,skin,{spec:.9,rough:.3,emis:'#6e4a00',e:.28}); // jaw round
+ for(const sd of[-1,1])EL(x+sd*.36,hy-.02,z,.11,.22,.18,skinD,{spec:.85,rough:.4}); // ears
  // hair: swept cap + fringe + sideburns, glossy brown
  EL(x,hy+.3,z-.07,.68,.34,.68,'#3d2712',{spec:.75,rough:.38});
  EL(x+.04,hy+.36,z+.02,.6,.28,.58,'#4a3018',{spec:.8,rough:.35});
@@ -469,19 +469,22 @@ function drawMinifig(S,t){
  EL(x-.18,hy+.42,z+.08,.34,.2,.4,'#55371c',{spec:.85,rough:.32}); // swept crest L
  EL(x+.2,hy+.44,z-.02,.3,.18,.42,'#55371c',{spec:.85,rough:.32}); // swept crest R
  EL(x-.02,hy+.5,z-.14,.36,.16,.34,'#4a3018',{spec:.8,rough:.35}); // crown volume
+ for(let hi=0;hi<5;hi++)EL(x-.26+hi*.13,hy+.34-Math.abs(hi-2)*.025,z+.27,.17,.15,.16,hi%2?'#55371c':'#4a3018',{spec:.85,rough:.32}); // scalloped fringe
+ for(const sd of[-1,1]){EL(x+sd*.34,hy+.18,z+.1,.14,.34,.3,'#4a3018',{spec:.8,rough:.35});
+  EL(x+sd*.2,hy+.48,z+.16,.22,.07,.2,'#7a5228',{spec:.95,rough:.25})} // hair shine
+ EL(x+.02,hy+.56,z+.05,.3,.08,.3,'#7a5228',{spec:.95,rough:.25});
   const fx=x+Math.sin(turn)*.3,fz=z+Math.cos(turn)*.3;
  const blink=(t%3400)<130?.25:1;
  for(const sd of[-1,1]){const ex=fx+sd*.135*Math.cos(turn),ez=fz-sd*.135*Math.sin(turn);
-  EL(ex,hy+.05,ez,.14,.17*blink,.06,'#ffffff',{spec:.95,rough:.15}); // eye white
-  EL(ex+.018,hy+.05,ez+.035,.07,.09*blink,.045,'#5a3a1a',{spec:.95,rough:.15}); // iris
-  EL(ex+.02,hy+.05,ez+.06,.04,.055*blink,.03,'#140e08',{spec:.95,rough:.1}); // pupil
-  SP(ex+.045,hy+.1,ez+.075,.028,'#ffffff',{emis:'#ffffff',e:1.2,spec:1}); // highlight
-  BR(ex,hy+.22,ez,.17,.045,.04,0,-turn,sd*(S.won?-.3:-.18),'#332211',{spec:.6});} // brow
- EL(fx,hy-.06,fz+.03,.09,.13,.09,skinD,{spec:.85,rough:.35}); // nose
+  EL(ex,hy+.04,ez,.175,.215*blink,.07,'#ffffff',{spec:.95,rough:.15}); // eye white
+  EL(ex+.02,hy+.04,ez+.04,.095,.12*blink,.05,'#6e4420',{spec:.95,rough:.15}); // iris
+  EL(ex+.022,hy+.04,ez+.07,.052,.07*blink,.035,'#140e08',{spec:.95,rough:.1}); // pupil
+  SP(ex+.055,hy+.11,ez+.09,.038,'#ffffff',{emis:'#ffffff',e:1.2,spec:1}); // highlight
+  BR(ex,hy+.24,ez+.01,.19,.05,.05,0,-turn,sd*.14,'#332211',{spec:.6});BR(ex,hy+.16,ez+.01,.18,.028,.04,0,-turn,0,'#c98a2e',{spec:.5});} // brow+lid
+ EL(fx,hy-.07,fz+.04,.08,.11,.08,skinD,{spec:.85,rough:.35}); // nose
  const open=S.won||S.drawerOpen;
  for(const sd of[-1,1])EL(fx+sd*.2,hy-.1,fz+.02,.11,.07,.04,'#f29a6a',{spec:.6,emis:'#7a3a18',e:.25});
- for(let mi=0;mi<9;mi++){const ma=Math.PI*(.18+.64*mi/8);
-  SP(fx+Math.cos(ma)*.13,hy-.13-Math.sin(ma)*.085,fz+.045,.038,'#6e2a24',{spec:.55})} // smile arc
- EL(fx,hy-.205,fz+.03,.15,.07,.04,'#7e3438',{spec:.5}); // open smile shadow
- BR(fx,hy-.175,fz+.055,.13,.035,.025,0,0,0,'#ffffff',{spec:.9}); // teeth strip
+ for(let mi=0;mi<11;mi++){const ma=Math.PI*(.14+.72*mi/10);
+  SP(fx+Math.cos(ma)*.155,hy-.12-Math.sin(ma)*.1,fz+.05,.045,'#5e201c',{spec:.6})} // wide clean smile
+ EL(fx,hy-.245,fz+.04,.12,.045,.035,'#d97a5a',{spec:.55,emis:'#7a3a18',e:.2}); // lower lip
 }

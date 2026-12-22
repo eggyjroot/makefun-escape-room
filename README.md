@@ -44,3 +44,9 @@ constellation lines connecting the five chart gems, door panel moulding + grille
 dashed leader pins to the actual dial/drawer/keypad, footer overflow fixed (all buttons
 visible). Features: inspect zoom (Z/button, camera dollies in), clue journal (J/button)
 recording every found item and the clock clue. Screenshots re-rendered from real play.
+Visual pass 6 (2026-12-22, character perfection verdict): bigger measured head with
+stud, scalloped sculpted hair with shine streaks, larger glossy iris eyes with lids
+and brows, wide clean smile (teeth block removed), pocket/zipper jacket detail,
+thicker articulated arms, clean C-hands, hip-ball trousers with crease, rounded
+shoes, calmer stride. Lock 3 label pin corrected onto the door keypad, chandelier
+lowered into frame, hanging beam studs removed. Screenshots re-rendered real Chromium.
