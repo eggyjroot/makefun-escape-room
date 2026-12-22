@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>The Cartographer's Vault — Escape Room</title>
+<link rel="stylesheet" href="src/style.css"></head><body>
+<div id="wrap">
+ <header><div><h1>THE CARTOGRAPHER'S VAULT</h1><p id="objective">One room · Three locks · BOOK → CHART → LOCK 1 → LOCK 2 → COMBINE → LOCK 3</p></div>
+ <div id="hud"><span id="timer">10:00</span><span id="score">SCORE 10000</span><span id="locks">LOCKS 0/3</span></div></header>
+ <main><canvas id="cv" width="1280" height="620"></canvas><canvas id="ov" width="1280" height="620"></canvas>
+  <div id="toast"></div><div id="panel" class="hidden"></div></main>
+ <aside id="log"><h2>FIELD NOTES</h2><div id="notes"></div></aside>
+ <footer><div id="invLabel">INVENTORY</div><div id="inv"></div>
+  <button id="hint">HINT −200</button><button id="combine">COMBINE</button><button id="zoom">ZOOM Z</button><button id="journal">JOURNAL J</button><button id="restart">RESTART</button></footer>
+</div>
+<script type="module" src="src/main.js"></script></body></html>
