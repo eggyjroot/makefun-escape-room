@@ -50,3 +50,7 @@ and brows, wide clean smile (teeth block removed), pocket/zipper jacket detail,
 thicker articulated arms, clean C-hands, hip-ball trousers with crease, rounded
 shoes, calmer stride. Lock 3 label pin corrected onto the door keypad, chandelier
 lowered into frame, hanging beam studs removed. Screenshots re-rendered real Chromium.
+
+[![make.fun · best-escape-room-game-20261221-1600](https://make.fun/badge/best-escape-room-game-20261221-1600.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600?utm_source=github&utm_medium=readme&utm_campaign=best-escape-room-game-20261221-1600)
+[![rank](https://make.fun/badge/best-escape-room-game-20261221-1600/eggyjroot/makefun-escape-room/rank.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-escape-room-game-20261221-1600)
+[![reward](https://make.fun/badge/best-escape-room-game-20261221-1600/eggyjroot/makefun-escape-room/reward.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600?utm_source=github&utm_medium=readme&utm_campaign=best-escape-room-game-20261221-1600)
